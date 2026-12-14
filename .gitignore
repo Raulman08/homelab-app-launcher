@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Runtime data: links.json, config.json (PIN hash), icons/, catalog cache
+data/
+data-dev/
+
+# Local configuration and private files
+.env*
+!.env.example
+docker-compose.override.yml
+*.bak*
+*.log

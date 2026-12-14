@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inicio</title>
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Inicio">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wall" aria-hidden="true"></div>
+  <header class="top">
+    <div class="clock" id="clock">--:--</div>
+    <div class="date" id="date"></div>
+    <div class="greet" id="greet"></div>
+  </header>
+
+  <main id="main">
+    <div id="groups"></div>
+
+    <section class="discover hidden" id="discover">
+      <h2>Webs detectadas en el servidor</h2>
+      <p class="hint">Escuchan en el servidor y aún no están en tu inicio.</p>
+      <ul id="disc-list"></ul>
+    </section>
+  </main>
+
+  <div class="bar" id="bar">
+    <span class="summary" id="summary"></span>
+    <button class="round" id="edit" aria-label="Editar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </button>
+    <button class="pill hidden" id="done">Listo</button>
+  </div>
+
+  <!-- ficha de edición -->
+  <div class="sheet-bg hidden" id="sheet-bg">
+    <form class="sheet" id="sheet" autocomplete="off">
+      <div class="grab"></div>
+      <div class="sheet-head">
+        <div class="tile-icon big" id="pv-icon"></div>
+        <div>
+          <h3 id="sheet-title">Nueva app</h3>
+          <div class="hint" id="pv-url"></div>
+        </div>
+      </div>
+      <label>Nombre <input name="name" maxlength="40" required></label>
+      <div class="field hidden" id="sugg-wrap">
+        <span>Logos sugeridos <span class="hint">· toca uno para usarlo</span></span>
+        <div class="sugg" id="sugg"></div>
+      </div>
+      <label>Dirección
+        <input name="url" required placeholder="http://{host}:8080">
+        <span class="hint"><code>{host}</code> = el servidor, desde la red local o Tailscale</span>
+      </label>
+      <label><span>Grupo <span class="hint">(opcional)</span></span><input name="group" maxlength="30" list="group-list" placeholder="Sin grupo"></label>
+      <datalist id="group-list"></datalist>
+      <div class="field">
+        <span>Icono</span>
+        <div class="row">
+          <button type="button" class="chip" id="ic-fetch">Buscar en la web</button>
+          <label class="chip">Subir imagen<input type="file" id="ic-upload" accept="image/*" hidden></label>
+          <button type="button" class="chip" id="ic-none">Usar inicial</button>
+        </div>
+      </div>
+      <div class="field">
+        <span>Color de fondo</span>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="pill danger" id="sh-del">Eliminar</button>
+        <span class="spacer"></span>
+        <button type="button" class="pill ghost" id="sh-cancel">Cancelar</button>
+        <button type="submit" class="pill primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- PIN -->
+  <div class="sheet-bg hidden" id="pin-bg">
+    <form class="sheet small" id="pin-form">
+      <div class="grab"></div>
+      <h3>Modo edición</h3>
+      <p class="hint">Introduce el PIN para añadir, quitar o reordenar apps.</p>
+      <input type="password" inputmode="numeric" id="pin" placeholder="PIN" autocomplete="current-password">
+      <div class="err" id="pin-err"></div>
+      <div class="sheet-actions">
+        <span class="spacer"></span>
+        <button type="button" class="pill ghost" id="pin-cancel">Cancelar</button>
+        <button type="submit" class="pill primary">Entrar</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

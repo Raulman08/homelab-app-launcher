@@ -1,0 +1,26 @@
+services:
+  lanzador:
+    build: .
+    image: lanzador:local
+    container_name: lanzador
+    restart: unless-stopped
+    # Host network: the launcher sees the server's own ports, so it can check which apps are up
+    # and discover web apps listening on the host. The listen address/port come from .env.
+    network_mode: host
+    environment:
+      - LAUNCHER_PORT=${LAUNCHER_PORT:-8100}
+      - LAUNCHER_BIND=${LAUNCHER_BIND:-127.0.0.1}
+      - LAUNCHER_NETS=${LAUNCHER_NETS:-}
+      - LAUNCHER_SERVER_HOSTS=${LAUNCHER_SERVER_HOSTS:-}
+      - TZ=${TZ:-UTC}
+    volumes:
+      # Links, PIN hash and icons live outside the image. Must be writable by uid 1000.
+      - ${LAUNCHER_DATA_DIR:-./data}:/app/data
+    mem_limit: 96m
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

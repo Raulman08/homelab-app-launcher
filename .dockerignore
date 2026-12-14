@@ -1,0 +1,9 @@
+.git
+data
+data-dev
+__pycache__
+.env
+.env.*
+docker-compose.override.yml
+tests
+examples
