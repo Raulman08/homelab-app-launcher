@@ -1,5 +1,12 @@
 # Lanzador
 
+![Main view of the launcher on desktop](docs/screenshots/main.png)
+
+<p>
+<img src="docs/screenshots/edit.png" alt="Edit mode with drag-to-reorder and add button" width="62%">
+<img src="docs/screenshots/mobile.png" alt="Mobile view (390x844)" width="22%">
+</p>
+
 A tiny, self-hosted start page for your home server: a grid of app icons (iOS home screen style) with live up/down status, auto-discovery of web apps running on the server, and a PIN-protected edit mode. One Python file, standard library only, no database, no build step. A lightweight alternative to Heimdall-style dashboards.
 
 > The user interface is in Spanish. The code is documented in Spanish; this README is in English.
@@ -24,8 +31,8 @@ A tiny, self-hosted start page for your home server: a grid of app icons (iOS ho
 ## Installation (Docker)
 
 ```bash
-git clone https://github.com/Raulman08/lanzador.git
-cd lanzador
+git clone https://github.com/Raulman08/homelab-app-launcher.git
+cd homelab-app-launcher
 cp .env.example .env          # adjust LAUNCHER_BIND / LAUNCHER_PORT
 mkdir -p data                 # must be writable by uid 1000
 docker compose up -d --build

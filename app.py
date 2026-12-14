@@ -391,6 +391,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.static(p, "public, max-age=604800")
         if path == "/manifest.webmanifest":
             return self.static(STATIC / "manifest.webmanifest")
+        # Safari y otros navegadores piden estos iconos en la raíz aunque el HTML diga otra cosa
+        if path == "/favicon.ico":
+            return self.static(STATIC / "favicon.ico", "public, max-age=86400")
+        if path in ("/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"):
+            return self.static(STATIC / "icon-180.png", "public, max-age=86400")
         if path == "/api/links":
             return self.send(200, {"links": load_links(), "editing": self.editing(),
                                    "has_pin": bool(read_json(CONFIG, {}).get("pin_hash"))})

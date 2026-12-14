@@ -52,6 +52,15 @@ def render(size, ss=3, full_bleed=True):
 
 (OUT / "icon-180.png").write_bytes(render(180))
 (OUT / "icon-512.png").write_bytes(render(512, ss=2))
+(OUT / "icon-32.png").write_bytes(render(32, ss=4))
+# favicon.ico con PNG embebidos (16, 32, 48): lo piden algunos navegadores en la raíz
+_ico = [(s, render(s, ss=4)) for s in (16, 32, 48)]
+_head = struct.pack("<HHH", 0, 1, len(_ico))
+_off, _dir = 6 + 16 * len(_ico), b""
+for s, d in _ico:
+    _dir += struct.pack("<BBBBHHII", s, s, 0, 0, 1, 32, len(d), _off)
+    _off += len(d)
+(OUT / "favicon.ico").write_bytes(_head + _dir + b"".join(d for _, d in _ico))
 (OUT / "icon.svg").write_text('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3987e5"/><stop offset="1" stop-color="#6250d6"/></linearGradient></defs>
 <rect width="100" height="100" rx="22.5" fill="url(#g)"/>

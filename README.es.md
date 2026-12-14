@@ -1,5 +1,12 @@
 # Lanzador (español)
 
+![Vista principal del lanzador en escritorio](docs/screenshots/main.png)
+
+<p>
+<img src="docs/screenshots/edit.png" alt="Modo edición con arrastrar para ordenar y botón añadir" width="62%">
+<img src="docs/screenshots/mobile.png" alt="Vista móvil (390x844)" width="22%">
+</p>
+
 Página de inicio autoalojada y mínima para tu servidor casero: una cuadrícula de iconos de apps (al estilo de la pantalla de inicio de iOS) con estado en directo, descubrimiento automático de las webs que corren en el servidor y modo edición protegido con PIN. Un solo archivo de Python, sólo librería estándar, sin base de datos ni compilación. Alternativa ligera a paneles como Heimdall.
 
 La documentación completa está en inglés: [README.md](README.md).
@@ -16,8 +23,8 @@ La documentación completa está en inglés: [README.md](README.md).
 ## Instalación (Docker)
 
 ```bash
-git clone https://github.com/Raulman08/lanzador.git
-cd lanzador
+git clone https://github.com/Raulman08/homelab-app-launcher.git
+cd homelab-app-launcher
 cp .env.example .env          # ajusta LAUNCHER_BIND / LAUNCHER_PORT
 mkdir -p data                 # debe poder escribir el uid 1000
 docker compose up -d --build
