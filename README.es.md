@@ -1,10 +1,10 @@
 # Lanzador (español)
 
-![Vista principal del lanzador en escritorio](docs/screenshots/main.png)
+![Vista principal del lanzador en escritorio](docs/screenshots/main.webp)
 
 <p>
-<img src="docs/screenshots/edit.png" alt="Modo edición con arrastrar para ordenar y botón añadir" width="62%">
-<img src="docs/screenshots/mobile.png" alt="Vista móvil (390x844)" width="22%">
+<img src="docs/screenshots/edit.webp" alt="Modo edición: arrastrar para ordenar, borrar y añadir" width="62%">
+<img src="docs/screenshots/mobile.webp" alt="Vista móvil (390x844)" width="22%">
 </p>
 
 Página de inicio autoalojada y mínima para tu servidor casero: una cuadrícula de iconos de apps (al estilo de la pantalla de inicio de iOS) con estado en directo, descubrimiento automático de las webs que corren en el servidor y modo edición protegido con PIN. Un solo archivo de Python, sólo librería estándar, sin base de datos ni compilación. Alternativa ligera a paneles como Heimdall.
@@ -33,7 +33,7 @@ docker compose exec lanzador python app.py set-pin
 
 Abre `http://<ip-del-servidor>:8100`. Con `LAUNCHER_BIND=127.0.0.1` (por defecto) sólo responde en el propio servidor o tras un proxy inverso; pon tu IP de la LAN o VPN, `0.0.0.0` o `::` para abrirlo desde otros dispositivos. Usa la red del host para poder comprobar los puertos locales y descubrir apps, por eso no hay mapeo de puertos.
 
-Enlaces de ejemplo: `cp examples/links.example.json data/links.json`.
+Enlaces de ejemplo: `cp examples/links.example.json data/links.json && cp -r examples/icons data/` (incluye iconos de ejemplo).
 
 Sin Docker: `python3 app.py set-pin` y `LAUNCHER_BIND=0.0.0.0 python3 app.py`.
 

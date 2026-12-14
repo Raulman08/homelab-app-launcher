@@ -1,42 +1,10 @@
 [
-  {
-    "id": "media",
-    "name": "Jellyfin",
-    "url": "http://{host}:8096/",
-    "icon": "",
-    "color": "#1b1f3b",
-    "group": "Media"
-  },
-  {
-    "id": "photos",
-    "name": "Photos",
-    "url": "http://{host}:2283/",
-    "icon": "",
-    "color": "#2a78d6",
-    "group": "Media"
-  },
-  {
-    "id": "home",
-    "name": "Home Assistant",
-    "url": "http://{host}:8123/",
-    "icon": "",
-    "color": "#18bcf2",
-    "group": "Home"
-  },
-  {
-    "id": "grafana",
-    "name": "Grafana",
-    "url": "http://{host}:3000/",
-    "icon": "",
-    "color": "#161b1f",
-    "group": "Admin"
-  },
-  {
-    "id": "router",
-    "name": "Router",
-    "url": "http://router.lan/",
-    "icon": "",
-    "color": "#34c759",
-    "group": "Admin"
-  }
+  {"id": "media", "name": "Media server", "url": "http://{host}:8096/", "icon": "icons/media.svg", "color": "#16409e", "group": ""},
+  {"id": "notes", "name": "Notes", "url": "http://{host}:8095/", "icon": "icons/notes.svg", "color": "#2f6df0", "group": ""},
+  {"id": "dashboard", "name": "Dashboard", "url": "http://{host}:3000/", "icon": "icons/dashboard.svg", "color": "#0f5f66", "group": ""},
+  {"id": "game", "name": "Game server", "url": "http://{host}:8443/", "icon": "icons/gameserver.svg", "color": "#4527a0", "group": ""},
+  {"id": "automation", "name": "Automation", "url": "http://{host}:5678/", "icon": "icons/automation.svg", "color": "#1f1a17", "group": ""},
+  {"id": "photos", "name": "Photos", "url": "http://{host}:2283/", "icon": "icons/photos.svg", "color": "#1c1c28", "group": ""},
+  {"id": "files", "name": "Files", "url": "http://{host}:8080/", "icon": "icons/files.svg", "color": "#e8590c", "group": ""},
+  {"id": "monitoring", "name": "Monitoring", "url": "http://{host}:9090/", "icon": "icons/monitoring.svg", "color": "#0d3b24", "group": ""}
 ]

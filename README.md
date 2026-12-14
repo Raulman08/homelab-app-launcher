@@ -1,10 +1,10 @@
 # Lanzador
 
-![Main view of the launcher on desktop](docs/screenshots/main.png)
+![Main view of the launcher on desktop](docs/screenshots/main.webp)
 
 <p>
-<img src="docs/screenshots/edit.png" alt="Edit mode with drag-to-reorder and add button" width="62%">
-<img src="docs/screenshots/mobile.png" alt="Mobile view (390x844)" width="22%">
+<img src="docs/screenshots/edit.webp" alt="Edit mode with drag-to-reorder and add button" width="62%">
+<img src="docs/screenshots/mobile.webp" alt="Mobile view (390x844)" width="22%">
 </p>
 
 A tiny, self-hosted start page for your home server: a grid of app icons (iOS home screen style) with live up/down status, auto-discovery of web apps running on the server, and a PIN-protected edit mode. One Python file, standard library only, no database, no build step. A lightweight alternative to Heimdall-style dashboards.
@@ -41,7 +41,7 @@ docker compose exec lanzador python app.py set-pin
 
 Open `http://<server-ip>:8100` (with the default `LAUNCHER_BIND=127.0.0.1`, only from the server itself or through a reverse proxy; set it to your LAN/VPN address, `0.0.0.0` or `::` to reach it from other devices).
 
-Tap the pencil button, enter the PIN and start adding apps. To start with some sample links: `cp examples/links.example.json data/links.json`.
+Tap the pencil button, enter the PIN and start adding apps. To start with some sample links: `cp examples/links.example.json data/links.json && cp -r examples/icons data/` (includes sample icons).
 
 **Why host networking?** The launcher checks `127.0.0.1:<port>` to know whether each app is up and reads the host's listening ports to discover new apps. With a bridged network it would only see itself. Because of that, `LAUNCHER_BIND` and `LAUNCHER_PORT` decide directly where it listens on the host (there is no `ports:` mapping).
 
@@ -101,7 +101,7 @@ Reads Heimdall's `app.sqlite` (read-only), copies its icons and **overwrites** `
 | `static/` | Web UI (plain HTML, CSS, JavaScript) and app icons |
 | `make_icons.py` | Regenerates the app icons in `static/` (no dependencies) |
 | `importar_heimdall.py` | One-off import from Heimdall |
-| `examples/` | Sample `links.json` |
+| `examples/` | Sample `links.json` + `icons/` (`cp -r examples/icons data/`) |
 | `tests/` | `unittest` suite |
 
 ## Tests
